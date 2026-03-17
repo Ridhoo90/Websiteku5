@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tebak Kepribadian ✨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b, #1e90ff, #00ced1);
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      color: white;
+      padding: 16px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* HALAMAN AWAL */
+    #startPage {
+      width: 100%;
+      max-width: 700px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .start-box {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 48px 32px;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .start-box h1 {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      margin-bottom: 20px;
+      text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+      letter-spacing: 2px;
+    }
+
+    .start-box p {
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      opacity: 0.9;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .start-btn {
+      padding: 18px 36px;
+      border: none;
+      border-radius: 60px;
+      background: white;
+      color: #1a1a2e;
+      font-weight: 900;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+      transition: transform 0.2s, background 0.2s;
+      width: auto;
+      min-width: 250px;
+      margin: 0 auto;
+      display: inline-block;
+      letter-spacing: 2px;
+    }
+
+    .start-btn:hover {
+      background: #f0f0f0;
+      transform: scale(1.07);
+    }
+
+    /* QUIZ PAGE */
+    #quizPage {
+      width: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 40px 30px;
+      border-radius: 50px;
+      box-shadow: 0 25px 45px -10px black;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: 0.3s;
+      position: relative;
+    }
+
+    .container h2 {
+      font-size: clamp(2rem, 7vw, 3rem);
+      margin-bottom: 25px;
+      text-shadow: 0 4px 15px cyan;
+    }
+
+    .progress {
+      height: 20px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 40px;
+      margin-bottom: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #aaffaa, #00ffaa, #00ffff);
+      border-radius: 40px;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 15px #00ffc3;
+    }
+
+    #question {
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 700;
+      margin: 20px 0 25px;
+      text-shadow: 2px 2px 0 #00000055;
+    }
+
+    #answers button {
+      width: 100%;
+      padding: 18px 12px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #111;
+      font-weight: bold;
+      font-size: clamp(1.2rem, 5vw, 1.7rem);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    #answers button:hover {
+      background: white;
+      transform: translateY(-5px) scale(1.02);
+      border-color: gold;
+      box-shadow: 0 15px 30px gold;
+    }
+
+    img#avatar {
+      width: 180px;
+      max-width: 60%;
+      margin: 30px auto 20px;
+      filter: drop-shadow(0 10px 20px black);
+      display: none;
+    }
+
+    .result {
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      font-weight: 900;
+      margin: 15px 0 20px;
+      text-shadow: 0 0 25px white, 0 0 35px cyan;
+      letter-spacing: 2px;
+    }
+
+    /* Tombol aksi estetik */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .action-buttons button {
+      padding: 16px 32px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.3s;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .action-buttons button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Tombol ulang dengan aksen emas */
+    #restart {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.6);
+      color: #fff8e7;
+      text-shadow: 0 0 8px gold;
+    }
+
+    #restart:hover {
+      background: rgba(255, 215, 0, 0.4);
+      border-color: gold;
+      box-shadow: 0 0 25px gold;
+    }
+
+    /* Tombol logout dengan aksen putih kebiruan */
+    #logoutBtn {
+      background: rgba(100, 200, 255, 0.2);
+      border-color: rgba(100, 200, 255, 0.6);
+      color: #e6f7ff;
+      text-shadow: 0 0 8px cyan;
+    }
+
+    #logoutBtn:hover {
+      background: rgba(100, 200, 255, 0.4);
+      border-color: cyan;
+      box-shadow: 0 0 25px cyan;
+    }
+
+    /* Sembunyikan tombol saat belum hasil */
+    #restart, #logoutBtn {
+      display: none;
+    }
+
+    /* Tampilkan hanya di hasil */
+    .show-buttons #restart,
+    .show-buttons #logoutBtn {
+      display: inline-flex;
+    }
+
+    /* Responsif */
+    @media (max-width: 600px) {
+      .start-box {
+        padding: 40px 20px;
+      }
+      .container {
+        padding: 30px 20px;
+      }
+      .action-buttons button {
+        min-width: 140px;
+        font-size: 1.2rem;
+        padding: 14px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HALAMAN AWAL -->
+<div id="startPage">
+  <div class="start-box">
+    <h1>🧠 Tebak Kepribadian</h1>
+    <p>Temukan siapa dirimu sebenarnya dalam beberapa pertanyaan sederhana.</p>
+    <button class="start-btn" onclick="startQuiz()">Mulai Sekarang</button>
+  </div>
+</div>
+
+<!-- HALAMAN QUIZ -->
+<div id="quizPage">
+  <div class="container" id="quizContainer">
+    <h2>⚡ Tebak Kepribadian ⚡</h2>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div id="question"></div>
+    <div id="answers"></div>
+
+    <img id="avatar" style="display:none;" alt="karakter">
+    <div class="result" id="result"></div>
+
+    <!-- Tombol aksi estetik -->
+    <div class="action-buttons">
+      <button id="restart" onclick="restartQuiz()">↻ Ulangi</button>
+      <button id="logoutBtn" onclick="logout()">← Beranda</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function startQuiz() {
+    document.getElementById("startPage").style.display = "none";
+    document.getElementById("quizPage").style.display = "flex";
+    // Reset jika perlu (saat pertama mulai)
+    resetState();
+    showQuestion();
+  }
+
+  const questions = [
+    {
+      q: "Kamu lebih suka?",
+      a: [
+        { text: "Sendirian", type: "introvert" },
+        { text: "Bersama banyak orang", type: "extrovert" },
+        { text: "Kadang sendiri kadang ramai", type: "ambivert" },
+        { text: "Mikir daripada ngobrol", type: "thinker" }
+      ]
+    },
+    {
+      q: "Kalau ada masalah?",
+      a: [
+        { text: "Dipendam", type: "introvert" },
+        { text: "Curhat", type: "extrovert" },
+        { text: "Tergantung", type: "ambivert" },
+        { text: "Dianalisa", type: "thinker" }
+      ]
+    },
+    {
+      q: "Tempat favorit?",
+      a: [
+        { text: "Rumah", type: "introvert" },
+        { text: "Tempat ramai", type: "extrovert" },
+        { text: "Cafe santai", type: "ambivert" },
+        { text: "Tempat tenang", type: "thinker" }
+      ]
+    }
+  ];
+
+  let current = 0;
+  let scores = { introvert: 0, extrovert: 0, ambivert: 0, thinker: 0 };
+
+  function resetState() {
+    current = 0;
+    scores = { introvert: 0, extrovert: 0, ambivert: 0, thinker: 0 };
+    document.getElementById("progressBar").style.width = "0%";
+    document.getElementById("avatar").style.display = "none";
+    document.getElementById("result").innerText = "";
+    document.getElementById("restart").style.display = "none";
+    document.getElementById("logoutBtn").style.display = "none";
+    // Hapus class show-buttons jika ada
+    document.getElementById("quizContainer").classList.remove("show-buttons");
+  }
+
+  function showQuestion() {
+    let q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    let html = "";
+    q.a.forEach(ans => {
+      html += `<button onclick="answer('${ans.type}')">${ans.text}</button>`;
+    });
+
+    document.getElementById("answers").innerHTML = html;
+
+    let progress = (current / questions.length) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+  }
+
+  function answer(type) {
+    scores[type]++;
+    current++;
+
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById("progressBar").style.width = "100%";
+
+    let maxType = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+    let text = "";
+    let avatar = "";
+
+    if (maxType === "introvert") {
+      text = "INTROVERT 😊";
+      avatar = "https://cdn-icons-png.flaticon.com/512/4140/4140048.png";
+    } else if (maxType === "extrovert") {
+      text = "EXTROVERT 😎";
+      avatar = "https://cdn-icons-png.flaticon.com/512/4140/4140051.png";
+    } else if (maxType === "ambivert") {
+      text = "AMBIVERT 😏";
+      avatar = "https://cdn-icons-png.flaticon.com/512/4140/4140037.png";
+    } else {
+      text = "THINKER 🧠";
+      avatar = "https://cdn-icons-png.flaticon.com/512/4140/4140061.png";
+    }
+
+    document.getElementById("question").innerText = "Hasil Kamu:";
+    document.getElementById("answers").innerHTML = "";
+
+    let img = document.getElementById("avatar");
+    img.src = avatar;
+    img.style.display = "block";
+    document.getElementById("result").innerText = text;
+
+    // Tampilkan tombol aksi dengan class
+    document.getElementById("quizContainer").classList.add("show-buttons");
+  }
+
+  function restartQuiz() {
+    // Kembali ke pertanyaan pertama tanpa reload halaman
+    resetState();
+    showQuestion();
+  }
+
+  function logout() {
+    // Kembali ke halaman awal
+    document.getElementById("startPage").style.display = "flex";
+    document.getElementById("quizPage").style.display = "none";
+    resetState();
+  }
+</script>
+
+</body>
+</html>
